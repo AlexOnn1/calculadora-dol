@@ -16,4 +16,4 @@ Site simples (HTML, CSS e JavaScript puro) que calcula a nota final de uma disci
 
 Abra o `index.html` no navegador. Não precisa instalar nada.
 
-Para publicar no GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+Para publicar no GitHub Pages: **Settings → Pages → Deploy from a branch → escolha a branch principal do repositório / `(root)`**.
