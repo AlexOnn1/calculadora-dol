@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Notas | Uninassau</title>
+  <meta name="description" content="Calcule sua nota final (AV1 + AV2) e descubra sua situação na disciplina.">
+  <meta name="theme-color" content="#052B83">
+  <link rel="icon" type="image/png" href="assets/logo-uninassau.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__faixa" aria-hidden="true"></div>
+    <div class="topo__conteudo">
+      <div class="topo__logo">
+        <img src="assets/logo-uninassau.png" alt="Logo da Uninassau">
+      </div>
+      <h1>Calculadora de Notas</h1>
+      <p>Informe suas notas da AV1 e da AV2 para descobrir sua nota final e sua situação na disciplina.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="form-notas" class="cartao" novalidate>
+      <h2 class="cartao__titulo">Suas notas</h2>
+
+      <!-- AV1 -->
+      <fieldset class="bloco">
+        <legend class="bloco__titulo">
+          <span class="selo selo--azul">AV1</span>
+          <span>Peso 40%</span>
+        </legend>
+
+        <label class="alternar">
+          <input type="checkbox" id="usar-aols">
+          <span class="alternar__trilho" aria-hidden="true"><span class="alternar__bolinha"></span></span>
+          <span>Calcular a AV1 pelas AOLs</span>
+        </label>
+
+        <div id="campo-av1" class="campo">
+          <label for="av1">Nota da AV1 (0 a 10)</label>
+          <input type="text" id="av1" inputmode="decimal" autocomplete="off" placeholder="Ex.: 7,5">
+          <small class="erro" aria-live="polite"></small>
+        </div>
+
+        <div id="campos-aols" class="grade-aols" hidden>
+          <div class="campo">
+            <label for="aol1">AOL 1</label>
+            <input type="text" id="aol1" inputmode="decimal" autocomplete="off" placeholder="0 a 10">
+            <small class="erro" aria-live="polite"></small>
+          </div>
+          <div class="campo">
+            <label for="aol2">AOL 2</label>
+            <input type="text" id="aol2" inputmode="decimal" autocomplete="off" placeholder="0 a 10">
+            <small class="erro" aria-live="polite"></small>
+          </div>
+          <div class="campo">
+            <label for="aol3">AOL 3</label>
+            <input type="text" id="aol3" inputmode="decimal" autocomplete="off" placeholder="0 a 10">
+            <small class="erro" aria-live="polite"></small>
+          </div>
+          <div class="campo">
+            <label for="aol4">AOL 4</label>
+            <input type="text" id="aol4" inputmode="decimal" autocomplete="off" placeholder="0 a 10">
+            <small class="erro" aria-live="polite"></small>
+          </div>
+          <p class="dica">A AV1 é a média das 4 AOLs: (AOL1 + AOL2 + AOL3 + AOL4) ÷ 4</p>
+        </div>
+      </fieldset>
+
+      <!-- AV2 -->
+      <fieldset class="bloco">
+        <legend class="bloco__titulo">
+          <span class="selo selo--vermelho">AV2</span>
+          <span>Peso 60%</span>
+        </legend>
+        <div class="campo">
+          <label for="av2">Nota da AV2 (0 a 10)</label>
+          <input type="text" id="av2" inputmode="decimal" autocomplete="off" placeholder="Ex.: 6,0">
+          <small class="erro" aria-live="polite"></small>
+        </div>
+      </fieldset>
+
+      <div class="acoes">
+        <button type="submit" class="botao botao--principal">Calcular nota</button>
+        <button type="button" id="limpar" class="botao botao--secundario">Limpar</button>
+      </div>
+    </form>
+
+    <!-- Resultado -->
+    <section id="resultado" class="cartao resultado" hidden aria-live="polite">
+      <h2 class="cartao__titulo">Resultado</h2>
+
+      <div class="parciais">
+        <div class="parcial">
+          <span class="parcial__rotulo">AV1 × 0,4</span>
+          <strong id="res-av1">0,00</strong>
+          <span id="res-av1-detalhe" class="parcial__detalhe"></span>
+        </div>
+        <span class="parciais__sinal" aria-hidden="true">+</span>
+        <div class="parcial">
+          <span class="parcial__rotulo">AV2 × 0,6</span>
+          <strong id="res-av2">0,00</strong>
+          <span id="res-av2-detalhe" class="parcial__detalhe"></span>
+        </div>
+      </div>
+
+      <div class="nota-final">
+        <span>Nota final</span>
+        <strong id="res-final">0,00</strong>
+        <div class="barra" aria-hidden="true">
+          <div id="barra-preenchida" class="barra__preenchida"></div>
+          <span class="barra__marca" style="left:40%"><em>4,0</em></span>
+          <span class="barra__marca" style="left:70%"><em>7,0</em></span>
+        </div>
+      </div>
+
+      <div id="situacao" class="situacao">
+        <span id="situacao-icone" class="situacao__icone" aria-hidden="true"></span>
+        <div>
+          <strong id="situacao-titulo"></strong>
+          <p id="situacao-texto"></p>
+        </div>
+      </div>
+
+      <!-- Avaliação Final -->
+      <div id="bloco-af" class="bloco-af" hidden>
+        <p class="bloco-af__meta">
+          Você precisa tirar pelo menos <strong id="af-minima">0,0</strong> na AF para ser aprovado.
+        </p>
+        <div class="campo">
+          <label for="af">Já fez a AF? Informe a nota (opcional)</label>
+          <input type="text" id="af" inputmode="decimal" autocomplete="off" placeholder="0 a 10">
+          <small class="erro" aria-live="polite"></small>
+        </div>
+        <div id="resultado-af" class="resultado-af" hidden>
+          <span>(Nota final + AF) ÷ 2 =</span>
+          <strong id="media-af">0,00</strong>
+          <span id="situacao-af" class="etiqueta"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regras -->
+    <details class="cartao regras">
+      <summary>Como a nota é calculada?</summary>
+      <ul>
+        <li><strong>AV1:</strong> média das AOLs das Unidades 1, 2, 3 e 4 (cada uma vale de 0 a 10) × 0,4.</li>
+        <li><strong>AV2:</strong> prova de 0 a 10 (6 questões objetivas + 1 discursiva) × 0,6.</li>
+        <li><strong>Nota final</strong> = AV1 + AV2.</li>
+        <li><span class="etiqueta etiqueta--aprovado">Aprovado</span> nota final igual ou maior que 7,0.</li>
+        <li><span class="etiqueta etiqueta--af">Avaliação Final</span> nota final entre 4,0 e 6,9: você pode fazer a AF (de 0 a 10).</li>
+        <li><span class="etiqueta etiqueta--reprovado">Reprovado</span> nota final menor que 4,0.</li>
+        <li><strong>Na AF:</strong> (nota final + AF) ÷ 2 precisa ser igual ou maior que 5,0 para aprovação.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="rodape">
+    <p>Ferramenta não oficial, feita para ajudar os alunos. Confira sempre suas notas no portal da instituição.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
