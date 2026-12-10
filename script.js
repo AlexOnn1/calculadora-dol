@@ -33,14 +33,17 @@
   }
 
   // Lê uma nota de 0 a 10 aceitando vírgula ou ponto. Retorna { valor } ou { erro }.
-  function lerNota(input) {
+  function lerNota(input, maximo) {
+    if (maximo === undefined) maximo = 10;
     var texto = input.value.trim().replace(",", ".");
     if (texto === "") return { erro: "Informe a nota." };
     if (!/^(\d+\.?\d*|\.\d+)$/.test(texto)) {
       return { erro: "Digite apenas números (ex.: 7,5)." };
     }
     var valor = parseFloat(texto);
-    if (valor < 0 || valor > 10) return { erro: "A nota deve ficar entre 0 e 10." };
+    if (valor < 0 || valor > maximo) {
+      return { erro: "A nota deve ficar entre 0 e " + formatar(maximo, 0) + "." };
+    }
     return { valor: valor };
   }
 
@@ -52,7 +55,7 @@
   }
 
   function validar(input) {
-    var r = lerNota(input);
+    var r = lerNota(input, input.id === "av1" ? PESO_AV1 * 10 : 10);
     mostrarErro(input, r.erro);
     return r;
   }
@@ -64,7 +67,7 @@
   function calcularAv1() {
     if (!usarAols.checked) {
       var r = validar($("av1"));
-      return r.erro ? null : { nota: r.valor, detalhe: "AV1 = " + formatar(r.valor, 2) };
+      return r.erro ? null : { parte: r.valor, detalhe: "Valor do portal" };
     }
     var soma = 0;
     var ok = true;
@@ -74,7 +77,7 @@
     });
     if (!ok) return null;
     var media = soma / 4;
-    return { nota: media, detalhe: "Média das AOLs = " + formatar(media, 2) };
+    return { parte: media * PESO_AV1, detalhe: "Média das AOLs " + formatar(media, 2) + " × 0,4" };
   }
 
   function definirSituacao(tipo, icone, titulo, texto) {
@@ -105,7 +108,7 @@
       return;
     }
 
-    var parteAv1 = arredondar(av1.nota * PESO_AV1, 2);
+    var parteAv1 = arredondar(av1.parte, 2);
     var parteAv2 = arredondar(av2r.valor * PESO_AV2, 2);
     var notaFinal = arredondar(parteAv1 + parteAv2, 2);
     notaFinalAtual = notaFinal;

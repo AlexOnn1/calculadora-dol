@@ -32,7 +32,7 @@
       <fieldset class="bloco">
         <legend class="bloco__titulo">
           <span class="selo selo--azul">AV1</span>
-          <span>Peso 40%</span>
+          <span>Vale até 4,0</span>
         </legend>
 
         <label class="alternar">
@@ -42,8 +42,8 @@
         </label>
 
         <div id="campo-av1" class="campo">
-          <label for="av1">Nota da AV1 (0 a 10)</label>
-          <input type="text" id="av1" inputmode="decimal" autocomplete="off" placeholder="Ex.: 7,5">
+          <label for="av1">Nota da AV1 como aparece no portal (0 a 4)</label>
+          <input type="text" id="av1" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3,2">
           <small class="erro" aria-live="polite"></small>
         </div>
 
@@ -68,7 +68,7 @@
             <input type="text" id="aol4" inputmode="decimal" autocomplete="off" placeholder="0 a 10">
             <small class="erro" aria-live="polite"></small>
           </div>
-          <p class="dica">A AV1 é a média das 4 AOLs: (AOL1 + AOL2 + AOL3 + AOL4) ÷ 4</p>
+          <p class="dica">AV1 = (AOL1 + AOL2 + AOL3 + AOL4) ÷ 4 × 0,4</p>
         </div>
       </fieldset>
 
@@ -76,7 +76,7 @@
       <fieldset class="bloco">
         <legend class="bloco__titulo">
           <span class="selo selo--vermelho">AV2</span>
-          <span>Peso 60%</span>
+          <span>Vale até 6,0 (nota × 0,6)</span>
         </legend>
         <div class="campo">
           <label for="av2">Nota da AV2 (0 a 10)</label>
@@ -97,7 +97,7 @@
 
       <div class="parciais">
         <div class="parcial">
-          <span class="parcial__rotulo">AV1 × 0,4</span>
+          <span class="parcial__rotulo">AV1</span>
           <strong id="res-av1">0,00</strong>
           <span id="res-av1-detalhe" class="parcial__detalhe"></span>
         </div>
@@ -149,7 +149,7 @@
     <details class="cartao regras">
       <summary>Como a nota é calculada?</summary>
       <ul>
-        <li><strong>AV1:</strong> média das AOLs das Unidades 1, 2, 3 e 4 (cada uma vale de 0 a 10) × 0,4.</li>
+        <li><strong>AV1:</strong> média das AOLs das Unidades 1, 2, 3 e 4 (cada uma vale de 0 a 10) × 0,4. No portal ela já aparece calculada (de 0 a 4), então é só digitar esse valor.</li>
         <li><strong>AV2:</strong> prova de 0 a 10 (6 questões objetivas + 1 discursiva) × 0,6.</li>
         <li><strong>Nota final</strong> = AV1 + AV2.</li>
         <li><span class="etiqueta etiqueta--aprovado">Aprovado</span> nota final igual ou maior que 7,0.</li>

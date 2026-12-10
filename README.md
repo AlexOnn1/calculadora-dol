@@ -4,7 +4,7 @@ Site simples (HTML, CSS e JavaScript puro) que calcula a nota final de uma disci
 
 ## Regras usadas
 
-- **AV1** = nota de 0 a 10 (ou média das AOLs 1 a 4) × 0,4
+- **AV1** = média das AOLs 1 a 4 × 0,4 (de 0 a 4). O aluno digita a AV1 já calculada, como aparece no portal, ou calcula pelas AOLs
 - **AV2** = nota de 0 a 10 × 0,6
 - **Nota final** = AV1 + AV2
   - 7,0 ou mais: **Aprovado**
